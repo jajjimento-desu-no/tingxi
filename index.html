@@ -3,29 +3,88 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>听汐 · 免 root 全局音效</title>
-<meta name="description" content="听汐 — 免 root 的安卓全局音效调节工具，均衡、低音、压缩、限幅一站调完。">
+<title>听汐 · 免 root 全局音效，自带 TAE 实时引擎</title>
+<meta name="description" content="听汐是安卓全局音效调节工具，自带自研 TAE 实时音效引擎。免 root 装 APK 直接用，root 配模块可叠加系统音效。">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{min-height:100%}
-body{background:#000;color:#eaeaea;font-family:-apple-system,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:40px 24px}
-h1{font-size:40px;font-weight:600;letter-spacing:10px;color:#fff;text-indent:10px}
-.sub{color:#6f6f6f;font-size:14px;letter-spacing:2px;text-align:center}
-.qr{background:#fff;padding:14px;border-radius:18px;line-height:0;box-shadow:0 0 0 1px #1c1c1c}
-.qr svg{width:200px;height:200px;display:block}
-a.btn{display:inline-block;padding:16px 52px;border-radius:999px;background:#fff;color:#000;font-size:17px;font-weight:600;text-decoration:none;letter-spacing:1px}
-a.btn:active{transform:scale(.97);opacity:.85}
-.meta{color:#5a5a5a;font-size:12px;letter-spacing:.5px;text-align:center;line-height:1.8}
-a{color:#9a9a9a}
-.foot{color:#3d3d3d;font-size:12px;letter-spacing:1px}
+html{-webkit-text-size-adjust:100%}
+body{background:#07070a;color:#e9e9ec;font-family:-apple-system,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+     display:flex;flex-direction:column;align-items:center;padding:56px 20px 40px;position:relative;overflow-x:hidden;min-height:100vh}
+.glow{position:fixed;top:-180px;left:50%;transform:translateX(-50%);width:720px;height:520px;pointer-events:none;
+      background:radial-gradient(ellipse at center,rgba(96,120,255,.22),rgba(90,60,220,.08) 45%,transparent 70%);filter:blur(20px)}
+.wrap{width:100%;max-width:470px;position:relative}
+h1{font-size:44px;font-weight:600;letter-spacing:12px;text-indent:12px;text-align:center;color:#fff}
+.sub{margin-top:12px;text-align:center;color:#8a8a96;font-size:14px;letter-spacing:1px}
+.pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.pills span{font-size:12px;color:#9fa2b8;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);
+            padding:5px 12px;border-radius:999px;letter-spacing:.5px}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:30px}
+.shots img{width:100%;display:block;border-radius:18px;
+           border:1px solid rgba(255,255,255,.1);box-shadow:0 14px 34px rgba(0,0,0,.6)}
+.shots img:nth-child(3){grid-column:1/-1;width:50%;justify-self:center}
+.cap{margin-top:2px;text-align:center;color:#55556a;font-size:12px;letter-spacing:.5px}
+.dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
+.btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:15px 12px;
+     border-radius:16px;text-decoration:none;font-size:16px;font-weight:600;letter-spacing:.5px;transition:.15s}
+.btn small{font-size:11px;font-weight:400;letter-spacing:0;opacity:.62}
+.btn.primary{background:#fff;color:#0a0a0c}
+.btn.ghost{color:#e9e9ec;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.03)}
+.btn:active{transform:scale(.98);opacity:.9}
+.cards{display:flex;flex-direction:column;gap:8px;margin-top:30px}
+.card{display:flex;align-items:baseline;gap:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:13px 15px}
+.card h3{font-size:13px;font-weight:600;color:#fff;flex:0 0 auto;min-width:74px;margin:0}
+.card p{font-size:12px;line-height:1.65;color:#7e7e93}
+.news{margin-top:30px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:18px;padding:20px 18px}
+.news h2{font-size:13px;font-weight:600;color:#9a9ab0;letter-spacing:2px;margin-bottom:12px}
+.news li{list-style:none;font-size:13px;line-height:2;color:#b9b9c8;padding-left:14px;position:relative}
+.news li::before{content:"";position:absolute;left:0;top:12px;width:5px;height:5px;border-radius:50%;background:#5566ee}
+.news li b{color:#fff;font-weight:600}
+footer{margin-top:34px;text-align:center;color:#3f3f50;font-size:12px;line-height:2;letter-spacing:.5px}
+footer a{color:#6b6b85;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.1)}
+@media(max-width:560px){
+  body{padding:44px 16px 32px}
+  h1{font-size:36px;letter-spacing:9px;text-indent:9px}
+}
 </style>
 </head>
 <body>
-<h1>听汐</h1>
-<div class="sub">免 root 的安卓全局音效调节工具</div>
-<div class="qr"><svg xmlns="http://www.w3.org/2000/svg" width="296" height="296" class="segno"><g transform="scale(8)"><path fill="#fff" d="M0 0h37v37h-37z"/><path class="qrline" stroke="#000" d="M2 2.5h7m2 0h3m2 0h3m2 0h2m2 0h1m2 0h7m-33 1h1m5 0h1m1 0h1m3 0h6m3 0h4m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h1m4 0h2m5 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m3 0h3m1 0h3m1 0h1m3 0h3m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m4 0h1m1 0h2m2 0h3m3 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h2m1 0h1m1 0h2m1 0h1m1 0h2m3 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-24 1h3m3 0h5m2 0h1m1 0h1m-24 1h3m1 0h2m4 0h2m1 0h1m1 0h3m2 0h1m1 0h1m6 0h2m-31 1h4m6 0h1m5 0h1m1 0h3m1 0h1m2 0h2m1 0h2m1 0h1m-33 1h1m5 0h2m1 0h1m1 0h1m3 0h1m2 0h1m1 0h1m1 0h2m3 0h3m1 0h2m-33 1h1m1 0h2m10 0h1m2 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m-33 1h2m2 0h1m1 0h1m1 0h1m1 0h1m2 0h3m6 0h4m1 0h3m1 0h2m-33 1h1m1 0h1m2 0h1m1 0h1m1 0h3m3 0h2m2 0h2m3 0h2m1 0h1m2 0h2m-32 1h2m2 0h3m2 0h1m2 0h1m1 0h1m3 0h3m3 0h1m1 0h1m1 0h3m-31 1h1m1 0h3m2 0h1m1 0h1m1 0h3m1 0h4m2 0h2m1 0h3m3 0h1m-30 1h1m2 0h4m1 0h2m1 0h1m2 0h1m2 0h5m2 0h2m1 0h3m-28 1h2m2 0h1m1 0h2m1 0h2m2 0h3m1 0h7m1 0h2m1 0h2m-33 1h2m4 0h2m1 0h2m3 0h5m1 0h2m2 0h2m1 0h2m1 0h2m-28 1h1m2 0h2m2 0h2m1 0h1m7 0h1m2 0h2m1 0h1m2 0h2m-33 1h3m1 0h4m3 0h2m1 0h2m1 0h2m2 0h1m1 0h1m3 0h1m1 0h2m1 0h1m-33 1h1m4 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h4m2 0h1m2 0h1m2 0h1m2 0h1m-31 1h1m3 0h6m2 0h3m3 0h4m3 0h1m1 0h4m-32 1h1m1 0h3m5 0h1m1 0h1m5 0h1m2 0h5m2 0h1m1 0h1m-32 1h1m1 0h1m3 0h2m2 0h1m1 0h1m1 0h1m1 0h1m1 0h2m2 0h7m2 0h2m-25 1h1m2 0h1m1 0h2m1 0h1m1 0h7m3 0h2m-30 1h7m2 0h1m1 0h3m1 0h1m2 0h4m1 0h2m1 0h1m1 0h1m2 0h1m-32 1h1m5 0h1m1 0h1m1 0h2m1 0h1m5 0h3m1 0h2m3 0h4m-32 1h1m1 0h3m1 0h1m2 0h2m2 0h2m1 0h2m1 0h1m1 0h8m1 0h3m-33 1h1m1 0h3m1 0h1m1 0h1m3 0h3m1 0h2m2 0h1m1 0h2m3 0h1m1 0h1m1 0h2m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1m1 0h2m1 0h1m-30 1h1m5 0h1m1 0h3m1 0h2m3 0h3m3 0h2m1 0h3m3 0h1m-33 1h7m3 0h1m4 0h1m2 0h2m1 0h1m3 0h2m1 0h1m1 0h1"/></g></svg></div>
-<a class="btn" href="https://github.com/jajjimento-desu-no/tingxi/releases/latest/download/tingxi-v19.9.22.apk" download>下载 v19.9.22</a>
-<div class="meta">Android 5.0+ · 约 1.17 MB · <a href="https://github.com/jajjimento-desu-no/tingxi">GitHub 仓库</a></div>
-<div class="foot">无名搞机佬（白井黑子）</div>
+<div class="glow"></div>
+<div class="wrap">
+  <h1>听汐</h1>
+  <p class="sub">免 root 的安卓全局音效调节工具 · 自带 TAE 实时音效引擎</p>
+  <div class="pills"><span>v22.3bata22</span><span>Android 8.0+</span><span>约 7.9 MB</span></div>
+
+  <div class="shots">
+    <img src="shots/05-freeroot-home.webp" alt="免 Root 首页">
+    <img src="shots/01-home.webp" alt="Root 首页">
+    <img src="shots/03-tae.webp" alt="TAE 调音页">
+  </div>
+  <p class="cap">免 Root 首页 · Root 首页 · TAE 调音页</p>
+
+  <div class="dl">
+    <a class="btn primary" href="https://github.com/jajjimento-desu-no/tingxi/releases/latest/download/tingxi-v22.3bata22.apk" download>下载 听汐<small>APK · 7.9 MB</small></a>
+    <a class="btn ghost" href="https://github.com/jajjimento-desu-no/tingxi/releases/latest/download/tingxi-TAE-2.0-bata8.zip" download>下载 TAE 模块<small>Root 模式才需要</small></a>
+  </div>
+<div class="cards">
+    <div class="card"><h3>免 Root</h3><p>装 APK 直接用，不用模块。调系统音效，全局生效。</p></div>
+    <div class="card"><h3>Root</h3><p>装模块 + 给授权，和系统音效叠在一起，效果更足。</p></div>
+    <div class="card"><h3>先关空间音效</h3><p>杜比全景声、沉浸声、空间音频会抢链路，不关可能没声。</p></div>
+  </div>
+
+  <div class="news">
+    <h2>这版更新</h2>
+    <ul>
+      <li><b>TAE 实时音效引擎上线</b>，原生 DSP 直接接进音频链路，低延迟、不采集音频</li>
+      <li>TAE 七项参数可调，人声保护两段可调</li>
+      <li>蓝牙设备记忆修好，不再记不住</li>
+      <li>低音再提升，频谱可视化不再掉帧</li>
+    </ul>
+  </div>
+
+  <footer>
+    无名搞机佬（白井黑子） · <a href="https://github.com/jajjimento-desu-no/tingxi">GitHub 仓库</a><br>
+    没上架任何商店，提示「未知来源」是正常的
+  </footer>
+</div>
 </body>
 </html>
